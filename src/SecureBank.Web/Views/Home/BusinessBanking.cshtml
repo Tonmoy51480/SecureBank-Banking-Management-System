@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Business Banking";
+}
+
+<section class="sb-page-banner py-5">
+    <div class="container">
+        <span class="sb-gold-badge mb-2">Business &amp; Corporate</span>
+        <h1 class="display-6 fw-bold mb-2">Enterprise Banking Built for Growth</h1>
+        <p class="text-white-50 mb-0" style="max-width: 680px;">
+            Streamline corporate treasury operations, SME financing, and audited payment workflows with SecureBank.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center mb-5">
+            <div class="col-lg-6">
+                <img src="~/images/corporate-banking.svg" alt="SecureBank corporate and SME banking solutions" class="img-fluid rounded-4 shadow-sm" />
+            </div>
+            <div class="col-lg-6">
+                <h2 class="sb-section-title mb-3">Corporate &amp; SME Solutions</h2>
+                <div class="sb-divider mb-3"></div>
+                <p class="text-muted mb-4">
+                    From growing Bangladeshi SMEs to established corporate groups, SecureBank provides dedicated current accounts, structured business loans, and verifiable transaction ledgers.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-sb-red">Open Business Profile</a>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-sb-navy">Speak With Corporate Desk</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="sb-card p-4 h-100">
+                    <i class="bi bi-building-check text-sb-red fs-3 mb-2 d-block"></i>
+                    <h6 class="fw-bold text-sb-navy">Business Accounts</h6>
+                    <p class="small text-muted mb-0">Current accounts with 1,000 BDT minimum balance and real-time ledger tracking.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="sb-card p-4 h-100">
+                    <i class="bi bi-graph-up-arrow text-sb-red fs-3 mb-2 d-block"></i>
+                    <h6 class="fw-bold text-sb-navy">Business Financing</h6>
+                    <p class="small text-muted mb-0">SME &amp; corporate term loans at 10.50% APR with predictable monthly EMIs.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="sb-card p-4 h-100">
+                    <i class="bi bi-arrow-repeat text-sb-red fs-3 mb-2 d-block"></i>
+                    <h6 class="fw-bold text-sb-navy">Payment Solutions</h6>
+                    <p class="small text-muted mb-0">Idempotent vendor transfers preventing duplicate payouts under network retries.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="sb-card p-4 h-100">
+                    <i class="bi bi-file-earmark-check text-sb-red fs-3 mb-2 d-block"></i>
+                    <h6 class="fw-bold text-sb-navy">Audit &amp; Reconciliation</h6>
+                    <p class="small text-muted mb-0">Downloadable CSV and PDF statements formatted for accounting teams.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

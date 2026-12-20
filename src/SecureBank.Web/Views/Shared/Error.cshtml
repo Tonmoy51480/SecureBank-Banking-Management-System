@@ -1,0 +1,26 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something Went Wrong";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6 text-center">
+            <div class="sb-card p-5">
+                <i class="bi bi-exclamation-octagon text-sb-red display-3 mb-3 d-block" aria-hidden="true"></i>
+                <h2 class="fw-bold text-sb-navy mb-2">We Encountered an Unexpected Issue</h2>
+                <p class="text-muted small mb-4">
+                    Your request could not be completed. No partial financial changes were committed. If the issue persists, please contact SecureBank support with the reference ID below.
+                </p>
+                @if (Model.ShowRequestId)
+                {
+                    <div class="p-2 rounded bg-sb-light border small mb-4">
+                        <span class="text-muted">Support Reference ID:</span>
+                        <code class="text-sb-navy fw-semibold">@Model.RequestId</code>
+                    </div>
+                }
+                <a asp-controller="Home" asp-action="Index" class="btn btn-sb-red px-4">Return to Home</a>
+            </div>
+        </div>
+    </div>
+</div>

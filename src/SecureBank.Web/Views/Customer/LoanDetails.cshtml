@@ -1,0 +1,158 @@
+@model SecureBank.Web.Models.Customer.CustomerLoanDetailsViewModel
+@using SecureBank.Core.Enums
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = $"Loan {Model.Summary.Loan.ApplicationNumber}";
+    var loan = Model.Summary.Loan;
+    var nextInstallment = Model.Summary.Installments.FirstOrDefault(i => i.Status != InstallmentStatus.Paid);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <span class="sb-rate-badge">@loan.LoanType Loan</span>
+        <h4 class="fw-bold text-sb-navy mt-1 mb-0">@loan.ApplicationNumber</h4>
+    </div>
+    <a asp-action="Loans" class="btn btn-outline-sb-navy btn-sm">Back to Loans</a>
+</div>
+
+<!-- Loan Summary KPIs -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Approved / Requested</div>
+            <div class="h5 fw-bold text-sb-navy mb-0">BDT @((loan.ApprovedAmount ?? loan.RequestedAmount).ToString("N2"))</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Interest &amp; Term</div>
+            <div class="h5 fw-bold text-sb-navy mb-0">@loan.InterestRate.ToString("N2")% &bull; @loan.TermMonths mo</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Monthly EMI</div>
+            <div class="h5 fw-bold text-sb-red mb-0">BDT @loan.MonthlyInstallment.ToString("N2")</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Outstanding Principal</div>
+            <div class="h5 fw-bold text-sb-navy mb-0">BDT @loan.OutstandingPrincipal.ToString("N2")</div>
+            <small class="text-muted">Status: <strong>@loan.Status</strong></small>
+        </div>
+    </div>
+</div>
+
+@if ((loan.Status == LoanStatus.Active || loan.Status == LoanStatus.Disbursed) && nextInstallment is not null && Model.Accounts.Any())
+{
+    <div class="sb-kpi-card p-4 mb-4 border-danger border-opacity-25">
+        <h5 class="fw-bold text-sb-navy mb-2">Pay Next EMI (#@nextInstallment.InstallmentNumber)</h5>
+        <p class="small text-muted mb-3">
+            Due Date: <strong>@nextInstallment.DueDateUtc.ToString("yyyy-MM-dd")</strong> &bull;
+            Installment Amount: <strong class="text-sb-red">BDT @nextInstallment.TotalInstallment.ToString("N2")</strong>
+            (Principal: @nextInstallment.PrincipalComponent.ToString("N2"), Interest: @nextInstallment.InterestComponent.ToString("N2"))
+        </p>
+        <form asp-action="RepayLoan" method="post" class="row g-2 align-items-end" onsubmit="return confirm('Confirm EMI repayment of BDT @nextInstallment.TotalInstallment.ToString("N2")?');">
+            <input type="hidden" name="LoanApplicationId" value="@loan.Id" />
+            <input type="hidden" name="LoanInstallmentId" value="@nextInstallment.Id" />
+            <input type="hidden" name="IdempotencyKey" value="@Model.IdempotencyKey" />
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Repayment Source Account</label>
+                <select name="SourceAccountId" class="form-select form-select-sm">
+                    @foreach (var acc in Model.Accounts)
+                    {
+                        <option value="@acc.AccountId">@acc.AccountType (****@acc.AccountNumber[^Math.Min(4, acc.AccountNumber.Length)..]) — @acc.Currency @acc.Balance.ToString("N2")</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-sb-red btn-sm px-4">Confirm &amp; Pay EMI</button>
+            </div>
+        </form>
+    </div>
+}
+
+<!-- Installment Schedule -->
+<div class="sb-kpi-card p-0 overflow-hidden mb-4">
+    <div class="p-3 border-bottom bg-white">
+        <h6 class="fw-bold text-sb-navy mb-0">Amortization &amp; Installment Schedule</h6>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="bg-sb-navy text-white">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th>Due Date (UTC)</th>
+                    <th class="text-end">Principal</th>
+                    <th class="text-end">Interest</th>
+                    <th class="text-end">Total EMI</th>
+                    <th class="text-end">Closing Principal</th>
+                    <th class="pe-3">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Summary.Installments.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">Schedule will be generated upon disbursement.</td></tr>
+                }
+                else
+                {
+                    @foreach (var inst in Model.Summary.Installments)
+                    {
+                        <tr>
+                            <td class="ps-3">@inst.InstallmentNumber</td>
+                            <td>@inst.DueDateUtc.ToString("yyyy-MM-dd")</td>
+                            <td class="text-end">@inst.PrincipalComponent.ToString("N2")</td>
+                            <td class="text-end">@inst.InterestComponent.ToString("N2")</td>
+                            <td class="text-end fw-semibold">@inst.TotalInstallment.ToString("N2")</td>
+                            <td class="text-end">@inst.ClosingPrincipal.ToString("N2")</td>
+                            <td class="pe-3">
+                                <span class="badge @(inst.Status == InstallmentStatus.Paid ? "bg-success" : inst.Status == InstallmentStatus.Overdue ? "bg-danger" : "bg-secondary")">
+                                    @inst.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Repayment History -->
+@if (Model.Summary.Repayments.Any())
+{
+    <div class="sb-kpi-card p-0 overflow-hidden">
+        <div class="p-3 border-bottom bg-white">
+            <h6 class="fw-bold text-sb-navy mb-0">Repayment History</h6>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle small mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3">Paid Date (UTC)</th>
+                        <th>Reference</th>
+                        <th class="text-end">Principal Paid</th>
+                        <th class="text-end">Interest Paid</th>
+                        <th class="text-end">Total Paid</th>
+                        <th class="text-end pe-3">Outstanding After</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rep in Model.Summary.Repayments)
+                    {
+                        <tr>
+                            <td class="ps-3">@rep.PaidAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td class="font-monospace">@rep.ReferenceNumber</td>
+                            <td class="text-end">@rep.PrincipalPaid.ToString("N2")</td>
+                            <td class="text-end">@rep.InterestPaid.ToString("N2")</td>
+                            <td class="text-end fw-semibold text-success">@rep.TotalPaid.ToString("N2")</td>
+                            <td class="text-end pe-3">@rep.OutstandingAfter.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

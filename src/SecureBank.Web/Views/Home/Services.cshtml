@@ -1,0 +1,78 @@
+@{
+    ViewData["Title"] = "Banking Services";
+}
+
+<section class="sb-page-banner py-5">
+    <div class="container">
+        <span class="sb-gold-badge mb-2">Products &amp; Services</span>
+        <h1 class="display-6 fw-bold mb-2">Comprehensive Banking Solutions</h1>
+        <p class="text-white-50 mb-0" style="max-width: 680px;">
+            Explore savings, corporate accounts, fixed deposits, reducing-balance loans, instant fund transfers, and official bank statements.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-piggy-bank", "Savings Accounts", "Everyday savings with 4.50%–6.75% APY, minimum balance 500 BDT, and full online statement access.", "Personal", "Account", "Register")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-briefcase", "Current Accounts", "Designed for businesses and professionals with 1,000 BDT minimum balance and high daily limits.", "Business", "Home", "BusinessBanking")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-safe2", "Fixed Deposits (FDR)", "Term deposits starting from 10,000 BDT with predictable returns and capital protection.", "Up to 8.25%", "Account", "Register")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-cash-coin", "Personal &amp; Home Loans", "Flexible 3 to 360 month tenures with transparent reducing-balance EMI schedules.", "From 7.00%", "Account", "Login")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-arrow-left-right", "Fund Transfers", "Instant account-to-account transfers protected by database locks and idempotency keys.", "Instant", "Account", "Login")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-file-earmark-spreadsheet", "Bank Statements", "Download official PDF and CSV statements with masked account numbers and opening/closing balances.", "PDF & CSV", "Account", "Login")' />
+            </div>
+        </div>
+
+        <!-- Interactive Live EMI Calculator powered by /Loan/CalculateEMI -->
+        <div id="loans-emi" class="sb-card p-4 p-lg-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <span class="sb-rate-badge mb-2">Loan Planning</span>
+                    <h3 class="sb-section-title mb-2">Interactive EMI Calculator</h3>
+                    <p class="small text-muted mb-3">
+                        Calculate your estimated monthly installment using SecureBank&rsquo;s live reducing-balance EMI engine.
+                    </p>
+                    <ul class="list-unstyled small text-muted d-grid gap-1 mb-0">
+                        <li><i class="bi bi-dot text-sb-red"></i>Home Loan: 8.50% APR</li>
+                        <li><i class="bi bi-dot text-sb-red"></i>Auto Loan: 9.25% APR</li>
+                        <li><i class="bi bi-dot text-sb-red"></i>Education Loan: 7.00% APR</li>
+                        <li><i class="bi bi-dot text-sb-red"></i>Personal Loan: 11.50% APR</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <form id="sbQuickEmiForm" class="row g-3">
+                        <div class="col-sm-4">
+                            <label for="emiPrincipal" class="form-label small fw-semibold">Principal (BDT)</label>
+                            <input id="emiPrincipal" type="number" class="form-control" value="100000" min="5000" max="50000000" step="500" required />
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="emiRate" class="form-label small fw-semibold">Annual Rate (%)</label>
+                            <input id="emiRate" type="number" class="form-control" value="11.50" min="0" max="36" step="0.25" required />
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="emiTerm" class="form-label small fw-semibold">Term (Months)</label>
+                            <input id="emiTerm" type="number" class="form-control" value="12" min="3" max="360" required />
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-sb-red px-4">Calculate EMI</button>
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-sb-navy ms-2">Apply via Portal</a>
+                        </div>
+                        <div class="col-12" id="sbQuickEmiResult"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,302 @@
+﻿@{
+    ViewData["Title"] = "Corporate & Personal Banking";
+}
+
+<!-- Hero Banner -->
+<section class="sb-hero py-5 py-lg-6">
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7">
+                <span class="sb-gold-badge mb-3">
+                    <i class="bi bi-award-fill me-1"></i>Trusted Corporate &amp; Retail Banking
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Banking Built on Trust, Precision, and Instant Control.
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Manage personal savings, corporate cashflow, real-time fund transfers, and transparent EMI loans from one secure digital platform.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-sb-red btn-lg px-4">
+                        <i class="bi bi-person-plus-fill me-2"></i>Open Account
+                    </a>
+                    <a asp-controller="Home" asp-action="Services" class="btn btn-outline-light btn-lg px-4">
+                        Explore Services
+                    </a>
+                </div>
+                <div class="row g-3 mt-4 pt-2 border-top border-white border-opacity-10">
+                    <div class="col-4">
+                        <div class="fw-bold fs-5 text-sb-gold">ACID</div>
+                        <div class="small text-white-50">Atomic Transfers</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="fw-bold fs-5 text-sb-gold">24/7</div>
+                        <div class="small text-white-50">Digital Access</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="fw-bold fs-5 text-sb-gold">PDF &amp; CSV</div>
+                        <div class="small text-white-50">Instant Statements</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="sb-card p-4 p-md-4 text-dark">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="fw-bold text-sb-navy mb-0">Online Banking Access</h5>
+                        <i class="bi bi-shield-lock-fill text-sb-red fs-4" aria-hidden="true"></i>
+                    </div>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <p class="small text-muted mb-3">
+                            Signed in as <strong>@User.Identity.Name</strong>.
+                        </p>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-sb-red w-100 py-2">Open Admin Dashboard</a>
+                        }
+                        else if (User.IsInRole("Employee"))
+                        {
+                            <a asp-controller="Employee" asp-action="Dashboard" class="btn btn-sb-red w-100 py-2">Open Employee Dashboard</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Customer" asp-action="Dashboard" class="btn btn-sb-red w-100 py-2">Open My Dashboard</a>
+                        }
+                    }
+                    else
+                    {
+                        <form asp-controller="Account" asp-action="Login" method="post">
+                            <div class="mb-3">
+                                <label for="heroEmail" class="form-label small fw-semibold">Email Address</label>
+                                <input id="heroEmail" name="Email" type="email" class="form-control" placeholder="name@example.com" required autocomplete="username" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="heroPassword" class="form-label small fw-semibold">Password</label>
+                                <input id="heroPassword" name="Password" type="password" class="form-control" placeholder="••••••••" required autocomplete="current-password" />
+                            </div>
+                            <button type="submit" class="btn btn-sb-red w-100 py-2 mb-3">Sign In Securely</button>
+                            <div class="text-center small text-muted">
+                                New to SecureBank? <a asp-controller="Account" asp-action="Register" class="text-sb-red fw-semibold text-decoration-none">Open Account</a>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6 Core Banking Service Cards -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="sb-rate-badge mb-2">Core Products</span>
+            <h2 class="sb-section-title">Everything You Need to Bank With Confidence</h2>
+            <div class="sb-divider mx-auto my-3"></div>
+            <p class="text-muted mx-auto" style="max-width: 640px;">
+                Tailored retail and corporate products designed with transparent rates, real-time notifications, and full ledger accountability.
+            </p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-piggy-bank", "Savings Account", "Earn competitive returns with daily liquidity, minimum balance protection, and instant online statements.", "6.75% APY", "Home", "PersonalBanking")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-briefcase", "Current Account", "Built for businesses and active professionals with high-volume transaction support and real-time reconciliation.", "Business Ready", "Home", "BusinessBanking")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-safe2", "Fixed Deposit", "Lock in guaranteed returns for fixed tenures with predictable maturity payouts and capital safety.", "Up to 8.25%", "Home", "Services")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-cash-coin", "Personal Loan", "Transparent reducing-balance EMI loans with instant eligibility calculation and flexible repayment terms.", "From 8.50%", "Home", "Services")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-phone", "Digital Banking", "24/7 access to balances, alerts, PDF/CSV statements, and loan schedules across desktop, tablet, and mobile.", "24/7 Portal", "Home", "PersonalBanking")' />
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ServiceCard" model='("bi-arrow-left-right", "Fund Transfer", "Idempotent, ACID-protected account-to-account transfers with instant debit and credit ledger updates.", "Instant", "Home", "Services")' />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Personal & Business Banking Split -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+                <div class="p-4 p-lg-5 rounded-4 bg-sb-light h-100 border d-flex flex-column">
+                    <span class="sb-rate-badge align-self-start mb-3">For Individuals</span>
+                    <h3 class="sb-section-title mb-3">Personal Banking</h3>
+                    <p class="text-muted mb-4">
+                        Grow your household savings, automate monthly loan EMIs, and download verified account statements anytime.
+                    </p>
+                    <ul class="list-unstyled d-grid gap-2 small mb-4">
+                        <li><i class="bi bi-check-circle-fill text-sb-red me-2"></i>Savings &amp; Fixed Deposit accounts</li>
+                        <li><i class="bi bi-check-circle-fill text-sb-red me-2"></i>Home, Auto, Education &amp; Personal loans</li>
+                        <li><i class="bi bi-check-circle-fill text-sb-red me-2"></i>Real-time transaction alerts &amp; PDF statements</li>
+                    </ul>
+                    <a asp-controller="Home" asp-action="PersonalBanking" class="btn btn-outline-sb-navy mt-auto align-self-start">
+                        Explore Personal Banking
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-4 p-lg-5 rounded-4 bg-sb-navy text-white h-100 d-flex flex-column">
+                    <span class="sb-gold-badge align-self-start mb-3">For Enterprises</span>
+                    <h3 class="fw-bold mb-3">Business &amp; Corporate Banking</h3>
+                    <p class="text-white-50 mb-4">
+                        Power SMEs and corporate treasuries with dedicated current accounts, working capital financing, and full audit trails.
+                    </p>
+                    <ul class="list-unstyled d-grid gap-2 small text-white-50 mb-4">
+                        <li><i class="bi bi-check-circle-fill text-sb-gold me-2"></i>High-limit corporate current accounts</li>
+                        <li><i class="bi bi-check-circle-fill text-sb-gold me-2"></i>SME &amp; commercial term financing</li>
+                        <li><i class="bi bi-check-circle-fill text-sb-gold me-2"></i>Role-based staff &amp; audit governance</li>
+                    </ul>
+                    <a asp-controller="Home" asp-action="BusinessBanking" class="btn btn-sb-gold mt-auto align-self-start">
+                        Explore Business Banking
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Digital Banking Promotion -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+                <img src="~/images/digital-banking.svg" alt="SecureBank digital banking analytics and card overview" class="img-fluid rounded-4 shadow-sm" />
+            </div>
+            <div class="col-lg-6">
+                <span class="sb-rate-badge mb-2">Digital First</span>
+                <h2 class="sb-section-title mb-3">Smart Banking Across Every Screen</h2>
+                <div class="sb-divider mb-3"></div>
+                <p class="text-muted mb-4">
+                    Whether you are checking your balance on mobile or exporting audited CSV and PDF statements on desktop, SecureBank delivers consistent speed and clarity.
+                </p>
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="d-flex gap-3">
+                            <i class="bi bi-bell-fill text-sb-red fs-4" aria-hidden="true"></i>
+                            <div>
+                                <h6 class="fw-bold text-sb-navy mb-1">Instant Alerts</h6>
+                                <p class="small text-muted mb-0">Post-commit notifications for deposits, transfers, and loans.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex gap-3">
+                            <i class="bi bi-file-earmark-pdf-fill text-sb-red fs-4" aria-hidden="true"></i>
+                            <div>
+                                <h6 class="fw-bold text-sb-navy mb-1">Official Statements</h6>
+                                <p class="small text-muted mb-0">Download masked, decimal-accurate PDF &amp; CSV reports.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-sb-red px-4">Get Started Today</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose SecureBank & Security Trust -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <span class="sb-rate-badge mb-2">Security &amp; Trust</span>
+                <h2 class="sb-section-title mb-3">Why Choose SecureBank?</h2>
+                <div class="sb-divider mb-3"></div>
+                <p class="text-muted mb-4">
+                    Every financial operation is protected by ASP.NET Core Identity, role-based authorization, SQL Server transactions, and RowVersion concurrency checks.
+                </p>
+                <a asp-controller="Home" asp-action="About" class="btn btn-outline-sb-navy">About SecureBank</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="sb-card p-4 h-100">
+                            <i class="bi bi-shield-check text-sb-red fs-3 mb-2 d-block" aria-hidden="true"></i>
+                            <h6 class="fw-bold text-sb-navy">Role-Based Access</h6>
+                            <p class="small text-muted mb-0">Strict separation between Customer, Employee, and Admin portals.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="sb-card p-4 h-100">
+                            <i class="bi bi-lock-fill text-sb-red fs-3 mb-2 d-block" aria-hidden="true"></i>
+                            <h6 class="fw-bold text-sb-navy">Idempotent Safety</h6>
+                            <p class="small text-muted mb-0">Duplicate request protection prevents double debits or credits.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="sb-card p-4 h-100">
+                            <i class="bi bi-journal-check text-sb-red fs-3 mb-2 d-block" aria-hidden="true"></i>
+                            <h6 class="fw-bold text-sb-navy">Auditable Ledger</h6>
+                            <p class="small text-muted mb-0">Every transaction records before/after balances and unique references.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="sb-card p-4 h-100">
+                            <i class="bi bi-calculator text-sb-red fs-3 mb-2 d-block" aria-hidden="true"></i>
+                            <h6 class="fw-bold text-sb-navy">Transparent EMI</h6>
+                            <p class="small text-muted mb-0">Standard reducing-balance schedules with exact final rounding.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Announcements -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+            <div>
+                <span class="sb-rate-badge mb-2">Updates</span>
+                <h2 class="sb-section-title mb-0">Latest Banking Announcements</h2>
+            </div>
+            <a asp-controller="Home" asp-action="FAQ" class="text-sb-red fw-semibold text-decoration-none small">
+                View Banking FAQs <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="sb-card p-4 h-100">
+                    <span class="small text-muted d-block mb-2">December 2026 &bull; Digital</span>
+                    <h6 class="fw-bold text-sb-navy">Instant PDF &amp; CSV Account Statements Now Live</h6>
+                    <p class="small text-muted mb-0">Customers can export masked, decimal-accurate monthly statements directly from their banking portal.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="sb-card p-4 h-100">
+                    <span class="small text-muted d-block mb-2">December 2026 &bull; Loans</span>
+                    <h6 class="fw-bold text-sb-navy">Revised Education &amp; Home Loan Rates</h6>
+                    <p class="small text-muted mb-0">Explore reducing-balance financing starting at 7.00% APR for Education and 8.50% APR for Home Loans.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="sb-card p-4 h-100">
+                    <span class="small text-muted d-block mb-2">December 2026 &bull; Security</span>
+                    <h6 class="fw-bold text-sb-navy">Enhanced Lockout &amp; Audit Monitoring</h6>
+                    <p class="small text-muted mb-0">Automated account lockout and real-time administrative audit trails safeguard every session.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Banner -->
+<section class="py-5 bg-sb-navy text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-2">Have Questions About Our Accounts or Loans?</h2>
+        <p class="text-white-50 mb-4">Reach out to our demonstration support desk or browse our frequently asked questions.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-controller="Home" asp-action="Contact" class="btn btn-sb-red px-4">Contact Us</a>
+            <a asp-controller="Home" asp-action="FAQ" class="btn btn-outline-light px-4">Read FAQ</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,109 @@
+@using SecureBank.Core.DTOs
+@using SecureBank.Core.Enums
+@{
+    Layout = "_EmployeeLayout";
+    ViewData["Title"] = "Employee Overview";
+    var pendingLoans = ViewBag.PendingLoans as IReadOnlyList<LoanApplicationDto> ?? Array.Empty<LoanApplicationDto>();
+    var recentTx = ViewBag.RecentTransactions as IReadOnlyList<TransactionLedgerItemDto> ?? Array.Empty<TransactionLedgerItemDto>();
+    var notifications = ViewBag.Notifications as IReadOnlyList<NotificationDto> ?? Array.Empty<NotificationDto>();
+}
+
+<div class="sb-kpi-card sb-kpi-accent-navy p-4 mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-7">
+            <span class="sb-gold-badge mb-2">Branch Officer Workspace</span>
+            <h2 class="fw-bold mb-1">Welcome, @User.Identity?.Name</h2>
+            <p class="text-white-50 small mb-0">Monitor customer accounts, review loan applications, and track branch transactions.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a asp-action="Loans" class="btn btn-sb-red btn-sm px-3">Review Loans (@pendingLoans.Count)</a>
+            <a asp-action="Customers" class="btn btn-outline-light btn-sm px-3">Find Customer</a>
+            <a asp-action="Transactions" class="btn btn-sb-gold btn-sm px-3">Transaction Monitor</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Total Customers</div>
+            <div class="h3 fw-bold text-sb-navy mb-0">@ViewBag.TotalCustomers</div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Active Bank Accounts</div>
+            <div class="h3 fw-bold text-sb-navy mb-0">@ViewBag.ActiveAccounts</div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="sb-kpi-card p-3">
+            <div class="small text-muted">Pending Loan Applications</div>
+            <div class="h3 fw-bold text-sb-red mb-0">@pendingLoans.Count</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="sb-kpi-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-sb-navy mb-0">Recent Transactions</h5>
+                <a asp-action="Transactions" class="small text-sb-red fw-semibold text-decoration-none">View All</a>
+            </div>
+            @if (!recentTx.Any())
+            {
+                <p class="small text-muted mb-0">No transactions recorded.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date (UTC)</th>
+                                <th>Reference</th>
+                                <th>Account</th>
+                                <th>Type</th>
+                                <th class="text-end">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tx in recentTx)
+                            {
+                                <tr>
+                                    <td class="text-nowrap">@tx.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td class="font-monospace">@tx.ReferenceNumber</td>
+                                    <td class="font-monospace">****@tx.AccountNumber[^Math.Min(4, tx.AccountNumber.Length)..]</td>
+                                    <td><span class="badge bg-light text-dark border">@tx.Type</span></td>
+                                    <td class="text-end fw-semibold">@tx.Amount.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="sb-kpi-card p-4 h-100">
+            <h6 class="fw-bold text-sb-navy mb-3">Staff Notifications</h6>
+            @if (!notifications.Any())
+            {
+                <p class="small text-muted mb-0">No staff alerts.</p>
+            }
+            else
+            {
+                <div class="d-flex flex-column gap-2">
+                    @foreach (var n in notifications)
+                    {
+                        <div class="p-2 rounded border small">
+                            <div class="fw-semibold text-sb-navy">@n.Title</div>
+                            <div class="text-muted text-break">@n.Message</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@{
+    var code = ViewBag.StatusCode as int? ?? 404;
+    ViewData["Title"] = code == 404 ? "Page Not Found" : $"Status {code}";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6 text-center">
+            <div class="sb-card p-5">
+                <div class="display-4 fw-bold text-sb-red mb-2">@code</div>
+                <h2 class="fw-bold text-sb-navy mb-2">
+                    @(code == 404 ? "Page Not Found" : "Unable to Process Request")
+                </h2>
+                <p class="text-muted small mb-4">
+                    @(code == 404
+                        ? "The SecureBank page you requested could not be found or may have been moved."
+                        : "The requested resource is currently unavailable.")
+                </p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-sb-red px-4">Return to SecureBank Home</a>
+            </div>
+        </div>
+    </div>
+</div>

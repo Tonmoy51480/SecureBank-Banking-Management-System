@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Personal Banking";
+}
+
+<section class="sb-page-banner py-5">
+    <div class="container">
+        <span class="sb-gold-badge mb-2">Personal Banking</span>
+        <h1 class="display-6 fw-bold mb-2">Everyday Banking Designed Around You</h1>
+        <p class="text-white-50 mb-0" style="max-width: 680px;">
+            Flexible savings, high-yield fixed deposits, instant digital transfers, and transparent personal financing.
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="sb-card p-4 h-100">
+                    <div class="sb-icon-box mb-3"><i class="bi bi-wallet2"></i></div>
+                    <h4 class="fw-bold text-sb-navy">Account Services &amp; Savings</h4>
+                    <p class="small text-muted">Open a personal Savings Account with a 500 BDT minimum balance, instant balance inquiry, and automated transaction alerts.</p>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-sb-red btn-sm">Open Savings Account</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sb-card p-4 h-100">
+                    <div class="sb-icon-box sb-icon-box-navy mb-3"><i class="bi bi-safe2"></i></div>
+                    <h4 class="fw-bold text-sb-navy">Deposit Products (FDR)</h4>
+                    <p class="small text-muted">Build long-term wealth with Fixed Deposit accounts starting at 10,000 BDT and guaranteed maturity returns.</p>
+                    <a asp-controller="Home" asp-action="Services" class="btn btn-outline-sb-navy btn-sm">Compare Deposit Rates</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sb-card p-4 h-100">
+                    <div class="sb-icon-box mb-3"><i class="bi bi-credit-card-2-front"></i></div>
+                    <h4 class="fw-bold text-sb-navy">Cards &amp; Digital Services</h4>
+                    <p class="small text-muted">24/7 digital banking portal with instant fund transfers, notification center, and downloadable PDF/CSV statements.</p>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-sb-navy btn-sm">Sign In to Portal</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sb-card p-4 h-100">
+                    <div class="sb-icon-box sb-icon-box-navy mb-3"><i class="bi bi-house-heart"></i></div>
+                    <h4 class="fw-bold text-sb-navy">Personal, Home &amp; Education Loans</h4>
+                    <p class="small text-muted">Apply online with transparent reducing-balance EMIs and track every installment from your customer dashboard.</p>
+                    <a asp-controller="Home" asp-action="Services" asp-fragment="loans-emi" class="btn btn-sb-red btn-sm">Calculate EMI</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

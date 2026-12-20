@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="SecureBank digital banking and analytics illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3F5F8"/>
+      <stop offset="100%" stop-color="#E4E9F2"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172B4D"/>
+      <stop offset="100%" stop-color="#243F6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" rx="24" fill="url(#bg)"/>
+  <rect x="60" y="70" width="520" height="360" rx="18" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="2"/>
+  <rect x="60" y="70" width="520" height="44" rx="18" fill="#172B4D"/>
+  <circle cx="92" cy="92" r="6" fill="#B5121B"/>
+  <circle cx="114" cy="92" r="6" fill="#D9A441"/>
+  <circle cx="136" cy="92" r="6" fill="#22C55E"/>
+  <rect x="92" y="142" width="140" height="72" rx="10" fill="#F3F5F8"/>
+  <rect x="250" y="142" width="140" height="72" rx="10" fill="#F3F5F8"/>
+  <rect x="408" y="142" width="140" height="72" rx="10" fill="#F3F5F8"/>
+  <rect x="108" y="160" width="60" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="108" y="182" width="96" height="14" rx="6" fill="#172B4D"/>
+  <rect x="266" y="160" width="60" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="266" y="182" width="96" height="14" rx="6" fill="#B5121B"/>
+  <rect x="424" y="160" width="60" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="424" y="182" width="96" height="14" rx="6" fill="#D9A441"/>
+  <g fill="#172B4D" fill-opacity="0.85">
+    <rect x="108" y="330" width="36" height="65" rx="6"/>
+    <rect x="164" y="295" width="36" height="100" rx="6"/>
+    <rect x="220" y="265" width="36" height="130" rx="6" fill="#B5121B"/>
+    <rect x="276" y="305" width="36" height="90" rx="6"/>
+    <rect x="332" y="250" width="36" height="145" rx="6" fill="#D9A441"/>
+    <rect x="388" y="280" width="36" height="115" rx="6"/>
+    <rect x="444" y="240" width="36" height="155" rx="6" fill="#B5121B"/>
+  </g>
+  <rect x="490" y="260" width="250" height="155" rx="18" fill="url(#cardGrad)"/>
+  <rect x="518" y="292" width="42" height="30" rx="6" fill="#D9A441"/>
+  <rect x="518" y="348" width="160" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="518" y="374" width="95" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle cx="696" cy="375" r="18" fill="#B5121B" fill-opacity="0.9"/>
+  <circle cx="674" cy="375" r="18" fill="#D9A441" fill-opacity="0.8"/>
+</svg>

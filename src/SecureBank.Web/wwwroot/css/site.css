@@ -1,0 +1,234 @@
+:root {
+    --sb-red: #B5121B;
+    --sb-red-dark: #8F0D14;
+    --sb-navy: #172B4D;
+    --sb-navy-dark: #0E1B33;
+    --sb-navy-light: #223D6B;
+    --sb-bg: #F3F5F8;
+    --sb-white: #FFFFFF;
+    --sb-text: #202938;
+    --sb-muted: #5B677A;
+    --sb-gold: #D9A441;
+    --sb-border: rgba(23, 43, 77, 0.09);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--sb-bg);
+    color: var(--sb-text);
+    overflow-x: hidden;
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .font-poppins {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.text-sb-red { color: var(--sb-red) !important; }
+.text-sb-navy { color: var(--sb-navy) !important; }
+.text-sb-gold { color: var(--sb-gold) !important; }
+.bg-sb-navy { background-color: var(--sb-navy) !important; }
+.bg-sb-light { background-color: var(--sb-bg) !important; }
+
+/* Accessible Focus Rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--sb-gold);
+    outline-offset: 2px;
+}
+
+/* Buttons */
+.btn-sb-red {
+    background-color: var(--sb-red);
+    border-color: var(--sb-red);
+    color: var(--sb-white);
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-sb-red:hover,
+.btn-sb-red:focus {
+    background-color: var(--sb-red-dark);
+    border-color: var(--sb-red-dark);
+    color: var(--sb-white);
+    transform: translateY(-1px);
+}
+
+.btn-outline-sb-navy {
+    border-color: var(--sb-navy);
+    color: var(--sb-navy);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-sb-navy:hover {
+    background-color: var(--sb-navy);
+    color: var(--sb-white);
+}
+
+.btn-sb-gold {
+    background-color: var(--sb-gold);
+    border-color: var(--sb-gold);
+    color: var(--sb-navy-dark);
+    font-weight: 700;
+}
+
+.btn-sb-gold:hover {
+    background-color: #C59132;
+    border-color: #C59132;
+    color: var(--sb-navy-dark);
+}
+
+/* Top Utility Bar & Navbar */
+.sb-topbar {
+    background-color: var(--sb-navy-dark);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8125rem;
+}
+
+.sb-logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--sb-red), var(--sb-red-dark));
+    color: var(--sb-white);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(181, 18, 27, 0.28);
+}
+
+.sb-brand-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.35rem;
+    color: var(--sb-navy);
+    letter-spacing: -0.3px;
+}
+
+.sb-navbar .nav-link {
+    color: var(--sb-navy);
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.sb-navbar .nav-link:hover,
+.sb-navbar .nav-link.active {
+    color: var(--sb-red);
+    background-color: rgba(181, 18, 27, 0.06);
+}
+
+/* Hero Banner */
+.sb-hero {
+    background-color: var(--sb-navy-dark);
+    background-image: linear-gradient(100deg, rgba(14, 27, 51, 0.94) 0%, rgba(23, 43, 77, 0.84) 55%, rgba(23, 43, 77, 0.72) 100%), url('/images/hero-banking.svg');
+    background-size: cover;
+    background-position: center;
+    color: var(--sb-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.sb-page-banner {
+    background: linear-gradient(135deg, var(--sb-navy) 0%, var(--sb-navy-dark) 100%);
+    color: var(--sb-white);
+    border-bottom: 4px solid var(--sb-red);
+}
+
+/* Cards & Surfaces */
+.sb-card {
+    background-color: var(--sb-white);
+    border: 1px solid var(--sb-border);
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(23, 43, 77, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.sb-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(23, 43, 77, 0.10);
+    border-color: rgba(181, 18, 27, 0.22);
+}
+
+.sb-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(181, 18, 27, 0.08);
+    color: var(--sb-red);
+    font-size: 1.5rem;
+}
+
+.sb-icon-box-navy {
+    background-color: rgba(23, 43, 77, 0.08);
+    color: var(--sb-navy);
+}
+
+.sb-rate-badge {
+    display: inline-block;
+    background-color: rgba(181, 18, 27, 0.10);
+    color: var(--sb-red);
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+}
+
+.sb-gold-badge {
+    display: inline-block;
+    background-color: rgba(217, 164, 65, 0.18);
+    color: #9A6B16;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* Section Helpers */
+.sb-section-title {
+    color: var(--sb-navy);
+    font-weight: 700;
+}
+
+.sb-divider {
+    width: 56px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sb-red), var(--sb-gold));
+    border-radius: 2px;
+}
+
+/* Accordion */
+.sb-accordion .accordion-button:not(.collapsed) {
+    background-color: rgba(23, 43, 77, 0.05);
+    color: var(--sb-navy);
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.sb-accordion .accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(217, 164, 65, 0.35);
+}
+
+/* Footer */
+.sb-footer {
+    background-color: var(--sb-navy-dark);
+}
+
+.sb-footer a:hover {
+    color: var(--sb-gold) !important;
+}

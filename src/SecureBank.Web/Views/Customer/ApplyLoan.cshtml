@@ -1,0 +1,77 @@
+@model SecureBank.Web.Models.Customer.CustomerApplyLoanViewModel
+@using SecureBank.Core.Enums
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Apply for Loan";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="sb-kpi-card p-4 p-md-5">
+            <h4 class="fw-bold text-sb-navy mb-1">Loan Application</h4>
+            <p class="small text-muted mb-4">Submit a loan request for branch review. Approved funds are credited to your selected active account.</p>
+
+            @if (!Model.Accounts.Any())
+            {
+                <div class="alert alert-warning small mb-0">An active bank account is required to apply for a loan.</div>
+            }
+            else
+            {
+                <form asp-action="ApplyLoan" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Request.DisbursementAccountId" class="form-label small fw-semibold">Disbursement Account</label>
+                        <select asp-for="Request.DisbursementAccountId" class="form-select">
+                            @foreach (var acc in Model.Accounts)
+                            {
+                                <option value="@acc.AccountId">@acc.AccountType (****@acc.AccountNumber[^Math.Min(4, acc.AccountNumber.Length)..])</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Request.DisbursementAccountId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Request.LoanType" class="form-label small fw-semibold">Loan Type</label>
+                            <select asp-for="Request.LoanType" class="form-select" asp-items="Html.GetEnumSelectList<LoanType>()"></select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Request.TermMonths" class="form-label small fw-semibold">Repayment Term (Months)</label>
+                            <input asp-for="Request.TermMonths" type="number" min="3" max="360" class="form-control" />
+                            <span asp-validation-for="Request.TermMonths" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="Request.RequestedAmount" class="form-label small fw-semibold">Requested Amount (BDT)</label>
+                            <input asp-for="Request.RequestedAmount" type="number" step="100" min="5000" max="50000000" class="form-control" />
+                            <span asp-validation-for="Request.RequestedAmount" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="Request.MonthlyIncome" class="form-label small fw-semibold">Monthly Income (BDT)</label>
+                            <input asp-for="Request.MonthlyIncome" type="number" step="100" min="0" class="form-control" />
+                            <span asp-validation-for="Request.MonthlyIncome" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Request.Purpose" class="form-label small fw-semibold">Loan Purpose</label>
+                        <textarea asp-for="Request.Purpose" rows="3" class="form-control" placeholder="Describe the purpose of this loan"></textarea>
+                        <span asp-validation-for="Request.Purpose" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-sb-red px-4">Submit Application</button>
+                        <a asp-action="Loans" class="btn btn-outline-sb-navy">Cancel</a>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

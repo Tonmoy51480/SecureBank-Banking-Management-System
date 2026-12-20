@@ -1,0 +1,71 @@
+@model SecureBank.Web.Models.Account.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="sb-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <span class="sb-logo-mark mb-2">SB</span>
+                    <h2 class="fw-bold text-sb-navy mb-1">Customer Registration</h2>
+                    <p class="small text-muted mb-0">Create your SecureBank online banking profile</p>
+                </div>
+
+                <form asp-action="Register" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label small fw-semibold"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="e.g. Nusrat Jahan" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label small fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="name@example.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label asp-for="PhoneNumber" class="form-label small fw-semibold"></label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="+8801XXXXXXXXX" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="NationalId" class="form-label small fw-semibold"></label>
+                            <input asp-for="NationalId" class="form-control" placeholder="10 or 17 digit NID" />
+                            <span asp-validation-for="NationalId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <label asp-for="Password" class="form-label small fw-semibold"></label>
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Min 8 chars, mixed case + symbol" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="ConfirmPassword" class="form-label small fw-semibold"></label>
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Repeat password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-sb-red w-100 py-2">Create Customer Account</button>
+                </form>
+
+                <hr class="my-4" />
+                <p class="text-center small text-muted mb-0">
+                    Already registered? <a asp-action="Login" class="text-sb-red fw-semibold text-decoration-none">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

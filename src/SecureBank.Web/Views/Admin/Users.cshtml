@@ -1,0 +1,88 @@
+@model SecureBank.Core.DTOs.PagedResultDto<SecureBank.Core.DTOs.AdminUserDto>
+@using SecureBank.Core.Constants
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = ViewContext.RouteData.Values["action"]?.ToString() == "Employees" ? "Employee Management" : "User Management";
+    var isEmployeesPage = ViewContext.RouteData.Values["action"]?.ToString() == "Employees";
+}
+
+<div class="sb-kpi-card p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold">Search</label>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control form-control-sm" placeholder="Name or email..." />
+        </div>
+        @if (!isEmployeesPage)
+        {
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Role</label>
+                <select name="roleFilter" class="form-select form-select-sm">
+                    <option value="">All Roles</option>
+                    @foreach (var r in AppRoles.All)
+                    {
+                        <option value="@r" selected="@(ViewBag.RoleFilter as string == r)">@r</option>
+                    }
+                </select>
+            </div>
+        }
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-sb-red btn-sm">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="sb-kpi-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="bg-sb-navy text-white">
+                <tr>
+                    <th class="ps-3">Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Accounts</th>
+                    <th>Status</th>
+                    <th class="pe-3">Admin Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Items)
+                {
+                    <tr>
+                        <td class="ps-3 fw-semibold text-sb-navy">@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td><span class="badge bg-sb-navy">@u.Role</span></td>
+                        <td>@u.AccountCount</td>
+                        <td>
+                            <span class="badge @(u.IsActive ? "bg-success" : "bg-secondary")">
+                                @(u.IsActive ? "Active" : "Deactivated")
+                            </span>
+                        </td>
+                        <td class="pe-3">
+                            <div class="d-flex flex-wrap gap-1">
+                                <form asp-action="ToggleUserStatus" method="post" onsubmit="return confirm('Update active status for @u.Email?');">
+                                    <input type="hidden" name="targetUserId" value="@u.UserId" />
+                                    <input type="hidden" name="isActive" value="@((!u.IsActive).ToString().ToLowerInvariant())" />
+                                    <input type="hidden" name="returnAction" value="@(isEmployeesPage ? "Employees" : "Users")" />
+                                    <button type="submit" class="btn @(u.IsActive ? "btn-outline-danger" : "btn-outline-success") btn-sm">
+                                        @(u.IsActive ? "Deactivate" : "Activate")
+                                    </button>
+                                </form>
+                                <form asp-action="ChangeUserRole" method="post" class="d-flex gap-1" onsubmit="return confirm('Change role for @u.Email?');">
+                                    <input type="hidden" name="targetUserId" value="@u.UserId" />
+                                    <input type="hidden" name="returnAction" value="@(isEmployeesPage ? "Employees" : "Users")" />
+                                    <select name="newRole" class="form-select form-select-sm" style="width: 115px;">
+                                        @foreach (var r in AppRoles.All)
+                                        {
+                                            <option value="@r" selected="@(u.Role == r)">@r</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-outline-sb-navy btn-sm">Set Role</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

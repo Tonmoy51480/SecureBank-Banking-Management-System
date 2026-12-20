@@ -1,0 +1,15 @@
+@model (string Icon, string Title, string Description, string Badge, string ActionController, string ActionName)
+
+<div class="sb-card p-4 h-100 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div class="sb-icon-box" aria-hidden="true">
+            <i class="bi @Model.Icon"></i>
+        </div>
+        <span class="sb-rate-badge">@Model.Badge</span>
+    </div>
+    <h5 class="fw-bold text-sb-navy mb-2">@Model.Title</h5>
+    <p class="small text-muted mb-4 flex-grow-1">@Model.Description</p>
+    <a asp-controller="@Model.ActionController" asp-action="@Model.ActionName" class="text-sb-red fw-semibold small text-decoration-none">
+        Learn more <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+</div>

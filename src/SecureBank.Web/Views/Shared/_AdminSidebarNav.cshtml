@@ -1,0 +1,47 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "Dashboard";
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Admin";
+    string NavClass(string ctrl, params string[] actions) =>
+        controller.Equals(ctrl, StringComparison.OrdinalIgnoreCase) &&
+        actions.Contains(action, StringComparer.OrdinalIgnoreCase)
+            ? "sb-nav-link active"
+            : "sb-nav-link";
+}
+
+<ul class="nav flex-column gap-1">
+    <li class="nav-item">
+        <a class="@NavClass("Admin", "Dashboard")" asp-controller="Admin" asp-action="Dashboard">
+            <i class="bi bi-speedometer2"></i><span>Overview &amp; Analytics</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Admin", "Users")" asp-controller="Admin" asp-action="Users">
+            <i class="bi bi-people-fill"></i><span>User Management</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Admin", "Employees")" asp-controller="Admin" asp-action="Employees">
+            <i class="bi bi-person-badge"></i><span>Employees</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Admin", "Accounts")" asp-controller="Admin" asp-action="Accounts">
+            <i class="bi bi-bank"></i><span>Account Management</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Admin", "Transactions")" asp-controller="Admin" asp-action="Transactions">
+            <i class="bi bi-journal-text"></i><span>Transactions</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Admin", "AuditLogs")" asp-controller="Admin" asp-action="AuditLogs">
+            <i class="bi bi-shield-check"></i><span>Audit Logs</span>
+        </a>
+    </li>
+    <li class="nav-item mt-2 pt-2 border-top border-white border-opacity-10">
+        <a class="sb-nav-link" asp-controller="Employee" asp-action="Loans">
+            <i class="bi bi-cash-coin"></i><span>Loan Operations</span>
+        </a>
+    </li>
+</ul>

@@ -1,0 +1,165 @@
+@model SecureBank.Core.DTOs.AdminAnalyticsDto
+@using System.Text.Json
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admin Overview & Analytics";
+}
+
+<!-- Summary KPI Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="sb-kpi-card p-3 h-100">
+            <div class="small text-muted">Customers</div>
+            <div class="h4 fw-bold text-sb-navy mb-0">@Model.TotalCustomers</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="sb-kpi-card p-3 h-100">
+            <div class="small text-muted">Employees</div>
+            <div class="h4 fw-bold text-sb-navy mb-0">@Model.TotalEmployees</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="sb-kpi-card p-3 h-100">
+            <div class="small text-muted">Accounts (Active)</div>
+            <div class="h4 fw-bold text-sb-navy mb-0">@Model.TotalAccounts <small class="fs-6 text-success">(@Model.ActiveAccounts)</small></div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="sb-kpi-card p-3 h-100">
+            <div class="small text-muted">Deposit Volume</div>
+            <div class="h5 fw-bold text-success mb-0">BDT @Model.TotalDepositVolume.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="sb-kpi-card p-3 h-100">
+            <div class="small text-muted">Withdrawal Volume</div>
+            <div class="h5 fw-bold text-sb-red mb-0">BDT @Model.TotalWithdrawalVolume.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="sb-kpi-card p-3 h-100">
+            <div class="small text-muted">Loans (Pending/Active)</div>
+            <div class="h4 fw-bold text-sb-navy mb-0">@Model.PendingLoanApplications / @Model.ActiveLoans</div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-light border small text-muted mb-4">
+    <i class="bi bi-info-circle me-1 text-sb-navy"></i>
+    Note: Deposit, withdrawal, and transfer totals represent cumulative customer <strong>transaction volume</strong> (not bank revenue or net profit). Total transfer volume: <strong>BDT @Model.TotalTransferVolume.ToString("N2")</strong>.
+</div>
+
+<!-- Chart.js Analytics Grid -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="sb-kpi-card p-4 h-100">
+            <h6 class="fw-bold text-sb-navy mb-3">Monthly Transaction Volume (Last 6 Months, BDT)</h6>
+            <div style="position: relative; width: 100%; height: 280px;">
+                <canvas id="monthlyVolumeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="sb-kpi-card p-4 h-100">
+            <h6 class="fw-bold text-sb-navy mb-3">Account Status Distribution</h6>
+            <div style="position: relative; width: 100%; height: 280px;">
+                <canvas id="accountStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="sb-kpi-card p-4 h-100">
+            <h6 class="fw-bold text-sb-navy mb-3">Transaction Type Distribution</h6>
+            <div style="position: relative; width: 100%; height: 240px;">
+                <canvas id="txTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="sb-kpi-card p-4 h-100">
+            <h6 class="fw-bold text-sb-navy mb-3">Loan Application Statuses &amp; New Accounts</h6>
+            <div style="position: relative; width: 100%; height: 240px;">
+                <canvas id="loanStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const labels = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyLabels));
+    const depData = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyDepositTotals));
+    const wdrData = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyWithdrawalTotals));
+    const trfData = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyTransferTotals));
+    const txTypeMap = @Html.Raw(JsonSerializer.Serialize(Model.TransactionTypeCounts));
+    const loanStatusMap = @Html.Raw(JsonSerializer.Serialize(Model.LoanStatusCounts));
+
+    new Chart(document.getElementById('monthlyVolumeChart'), {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label: 'Deposits (BDT)', data: depData, backgroundColor: '#172B4D' },
+                { label: 'Withdrawals (BDT)', data: wdrData, backgroundColor: '#B5121B' },
+                { label: 'Transfers (BDT)', data: trfData, backgroundColor: '#D9A441' }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { callback: v => 'BDT ' + Number(v).toLocaleString() }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('accountStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Active Accounts', 'Inactive / Frozen / Closed'],
+            datasets: [{
+                data: [@Model.ActiveAccounts, @Model.InactiveAccounts],
+                backgroundColor: ['#172B4D', '#B5121B']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    const txKeys = Object.keys(txTypeMap);
+    new Chart(document.getElementById('txTypeChart'), {
+        type: 'pie',
+        data: {
+            labels: txKeys.length ? txKeys : ['No Transactions'],
+            datasets: [{
+                data: txKeys.length ? Object.values(txTypeMap) : [1],
+                backgroundColor: ['#172B4D', '#B5121B', '#D9A441', '#2E7D32', '#64748B', '#0284C7']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    const loanKeys = Object.keys(loanStatusMap);
+    new Chart(document.getElementById('loanStatusChart'), {
+        type: 'bar',
+        data: {
+            labels: loanKeys.length ? loanKeys : ['No Loans'],
+            datasets: [{
+                label: 'Applications',
+                data: loanKeys.length ? Object.values(loanStatusMap) : [0],
+                backgroundColor: '#172B4D'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+});
+</script>
+}

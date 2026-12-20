@@ -1,0 +1,50 @@
+## .NET / Visual Studio / Rider
+bin/
+obj/
+out/
+publish/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage/
+*.trx
+*.coverage
+
+## User Secrets & Environment Overrides
+secrets.json
+.env
+.env.*
+appsettings.*.local.json
+
+## Logs & Temp Files
+logs/
+*.log
+*.tmp
+*.temp
+
+## Databases & Backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.dacpac
+*.db
+*.sqlite
+
+## Certificates & Keys
+*.pfx
+*.p12
+*.key
+*.pem
+*.cer
+
+## OS Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

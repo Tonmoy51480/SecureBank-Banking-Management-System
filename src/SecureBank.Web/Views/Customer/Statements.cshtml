@@ -1,0 +1,126 @@
+@model SecureBank.Web.Models.Customer.CustomerStatementsViewModel
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Bank Statements";
+}
+
+<div class="sb-kpi-card p-3 p-md-4 mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Account</label>
+            <select name="AccountId" class="form-select form-select-sm">
+                @foreach (var acc in Model.Accounts)
+                {
+                    <option value="@acc.AccountId" selected="@(Model.Request.AccountId == acc.AccountId)">
+                        @acc.AccountType (****@acc.AccountNumber[^Math.Min(4, acc.AccountNumber.Length)..])
+                    </option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Start Date (UTC)</label>
+            <input type="date" name="StartDateUtc" value="@(Model.Request.StartDateUtc?.ToString("yyyy-MM-dd"))" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">End Date (UTC)</label>
+            <input type="date" name="EndDateUtc" value="@(Model.Request.EndDateUtc?.ToString("yyyy-MM-dd"))" class="form-control form-control-sm" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-sb-red btn-sm">Generate</button>
+        </div>
+    </form>
+</div>
+
+@if (Model.Statement is not null)
+{
+    <div class="sb-kpi-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h5 class="fw-bold text-sb-navy mb-0">Statement for @Model.Statement.MaskedAccountNumber</h5>
+                <small class="text-muted">@Model.Statement.StartDateUtc.ToString("yyyy-MM-dd") to @Model.Statement.EndDateUtc.ToString("yyyy-MM-dd") (UTC)</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-sb-navy btn-sm"
+                   asp-controller="Statement"
+                   asp-action="ExportCsv"
+                   asp-route-AccountId="@Model.Request.AccountId"
+                   asp-route-StartDateUtc="@Model.Request.StartDateUtc?.ToString("o")"
+                   asp-route-EndDateUtc="@Model.Request.EndDateUtc?.ToString("o")">
+                    <i class="bi bi-filetype-csv me-1"></i>Export CSV
+                </a>
+                <a class="btn btn-sb-red btn-sm"
+                   asp-controller="Statement"
+                   asp-action="ExportPdf"
+                   asp-route-AccountId="@Model.Request.AccountId"
+                   asp-route-StartDateUtc="@Model.Request.StartDateUtc?.ToString("o")"
+                   asp-route-EndDateUtc="@Model.Request.EndDateUtc?.ToString("o")">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3">
+                <div class="p-3 rounded bg-sb-light">
+                    <div class="small text-muted">Opening Balance</div>
+                    <div class="fw-bold text-sb-navy">@Model.Statement.Currency @Model.Statement.OpeningBalance.ToString("N2")</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 rounded bg-sb-light">
+                    <div class="small text-muted">Total Deposits</div>
+                    <div class="fw-bold text-success">@Model.Statement.Currency @Model.Statement.TotalDeposits.ToString("N2")</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 rounded bg-sb-light">
+                    <div class="small text-muted">Total Withdrawals</div>
+                    <div class="fw-bold text-danger">@Model.Statement.Currency @Model.Statement.TotalWithdrawals.ToString("N2")</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 rounded bg-sb-light">
+                    <div class="small text-muted">Closing Balance</div>
+                    <div class="fw-bold text-sb-navy">@Model.Statement.Currency @Model.Statement.ClosingBalance.ToString("N2")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sb-kpi-card p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle small mb-0">
+                <thead class="bg-sb-navy text-white">
+                    <tr>
+                        <th class="ps-3">Date (UTC)</th>
+                        <th>Reference</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th class="text-end">Amount</th>
+                        <th class="text-end pe-3">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Statement.Transactions.Items.Any())
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-4">No transactions in this period.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var tx in Model.Statement.Transactions.Items)
+                        {
+                            <tr>
+                                <td class="ps-3 text-nowrap">@tx.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td class="font-monospace">@tx.ReferenceNumber</td>
+                                <td>@tx.Type</td>
+                                <td>@tx.Description</td>
+                                <td class="text-end">@tx.Amount.ToString("N2")</td>
+                                <td class="text-end pe-3">@tx.BalanceAfter.ToString("N2")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

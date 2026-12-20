@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SecureBank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Top Corporate Utility Bar -->
+    <div class="sb-topbar py-2 d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex gap-4">
+                <span><i class="bi bi-shield-lock-fill text-sb-gold me-1"></i>256-Bit Encrypted Banking</span>
+                <span><i class="bi bi-telephone-fill text-sb-gold me-1"></i>24/7 Demo Helpline: 16000 (Demo)</span>
+            </div>
+            <div class="d-flex gap-4 align-items-center">
+                <a asp-controller="Home" asp-action="FAQ" class="text-white-50 text-decoration-none">Help &amp; FAQ</a>
+                <span><i class="bi bi-geo-alt-fill text-sb-gold me-1"></i>Dhaka Corporate Demo Center</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Responsive Navigation -->
+    <header class="sticky-top bg-white shadow-sm">
+        <nav class="navbar navbar-expand-xl navbar-light sb-navbar py-2 py-lg-3" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" asp-controller="Home" asp-action="Index">
+                    <span class="sb-logo-mark" aria-hidden="true">SB</span>
+                    <span class="sb-brand-text">Secure<span class="text-sb-red">Bank</span></span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-xl-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="PersonalBanking">Personal Banking</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="BusinessBanking">Business Banking</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Services" asp-fragment="loans-emi">Loans</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex flex-wrap gap-2 align-items-center pt-2 pt-xl-0">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a class="btn btn-outline-sb-navy btn-sm px-3" asp-controller="Admin" asp-action="Dashboard">
+                                    <i class="bi bi-speedometer2 me-1"></i>Admin Dashboard
+                                </a>
+                            }
+                            else if (User.IsInRole("Employee"))
+                            {
+                                <a class="btn btn-outline-sb-navy btn-sm px-3" asp-controller="Employee" asp-action="Dashboard">
+                                    <i class="bi bi-briefcase me-1"></i>Employee Dashboard
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-sb-navy btn-sm px-3" asp-controller="Customer" asp-action="Dashboard">
+                                    <i class="bi bi-person-circle me-1"></i>My Dashboard
+                                </a>
+                            }
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sb-red btn-sm px-3">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-sb-navy btn-sm px-3" asp-controller="Account" asp-action="Login">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                            </a>
+                            <a class="btn btn-sb-red btn-sm px-3" asp-controller="Account" asp-action="Register">
+                                Open Account
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <partial name="_Footer" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

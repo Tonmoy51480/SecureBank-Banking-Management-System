@@ -1,0 +1,74 @@
+@model IReadOnlyList<SecureBank.Web.Models.Customer.CustomerAccountViewModel>
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "My Accounts";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold text-sb-navy mb-0">Your Bank Accounts</h4>
+        <p class="small text-muted mb-0">Account numbers are masked for security. Balances reflect real-time server state.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Transfer" class="btn btn-sb-red btn-sm">New Transfer</a>
+        <a asp-action="Statements" class="btn btn-outline-sb-navy btn-sm">Statements</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="sb-kpi-card p-5 text-center">
+        <i class="bi bi-wallet2 text-muted display-4 mb-3 d-block"></i>
+        <h5 class="text-sb-navy fw-bold">No Bank Accounts Found</h5>
+        <p class="small text-muted mb-0">Please contact a SecureBank branch officer to activate your first account.</p>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var acc in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="sb-kpi-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <span class="sb-rate-badge">@acc.AccountType</span>
+                            <div class="font-monospace fw-bold text-sb-navy mt-2">@acc.MaskedAccountNumber</div>
+                        </div>
+                        <span class="badge @(acc.Status == SecureBank.Core.Enums.AccountStatus.Active ? "bg-success" : "bg-secondary")">
+                            @acc.Status
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="small text-muted">Current Balance</div>
+                        <div class="h3 fw-bold text-sb-navy mb-1">@acc.Currency @acc.Balance.ToString("N2")</div>
+                        <div class="small text-muted">
+                            Available to withdraw: <strong>@acc.Currency @acc.AvailableBalance.ToString("N2")</strong>
+                        </div>
+                    </div>
+
+                    <div class="border-top pt-3 mt-auto small text-muted d-grid gap-1">
+                        <div class="d-flex justify-content-between">
+                            <span>Minimum Balance</span>
+                            <span>@acc.Currency @acc.MinimumBalance.ToString("N2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Branch / Rate</span>
+                            <span>@acc.BranchCode &bull; @acc.InterestRate.ToString("N2")%</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Opened</span>
+                            <span>@acc.OpenedAt.ToString("yyyy-MM-dd")</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3 pt-2 border-top">
+                        <a asp-action="Transactions" asp-route-AccountId="@acc.AccountId" class="btn btn-outline-sb-navy btn-sm flex-grow-1">Ledger</a>
+                        <a asp-action="Statements" asp-route-AccountId="@acc.AccountId" class="btn btn-sb-red btn-sm flex-grow-1">Statement</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

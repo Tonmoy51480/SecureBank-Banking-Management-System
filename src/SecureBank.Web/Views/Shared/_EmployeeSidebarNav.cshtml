@@ -1,0 +1,41 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "Dashboard";
+    string NavClass(params string[] actions) =>
+        actions.Contains(action, StringComparer.OrdinalIgnoreCase) ? "sb-nav-link active" : "sb-nav-link";
+}
+
+<ul class="nav flex-column gap-1">
+    <li class="nav-item">
+        <a class="@NavClass("Dashboard")" asp-controller="Employee" asp-action="Dashboard">
+            <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Customers", "CustomerDetails")" asp-controller="Employee" asp-action="Customers">
+            <i class="bi bi-people-fill"></i><span>Customers</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Accounts")" asp-controller="Employee" asp-action="Accounts">
+            <i class="bi bi-wallet2"></i><span>Account Monitoring</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Loans")" asp-controller="Employee" asp-action="Loans">
+            <i class="bi bi-cash-coin"></i><span>Loan Review</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Transactions")" asp-controller="Employee" asp-action="Transactions">
+            <i class="bi bi-arrow-left-right"></i><span>Transactions</span>
+        </a>
+    </li>
+    @if (User.IsInRole("Admin"))
+    {
+        <li class="nav-item mt-2 pt-2 border-top border-white border-opacity-10">
+            <a class="sb-nav-link" asp-controller="Admin" asp-action="Dashboard">
+                <i class="bi bi-shield-lock"></i><span>Admin Portal</span>
+            </a>
+        </li>
+    }
+</ul>

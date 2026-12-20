@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SecureBank.Core/SecureBank.Core.csproj" />
+    <Project Path="src/SecureBank.Infrastructure/SecureBank.Infrastructure.csproj" />
+    <Project Path="src/SecureBank.Web/SecureBank.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SecureBank.Tests/SecureBank.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,68 @@
+@model SecureBank.Core.DTOs.PagedResultDto<SecureBank.Core.DTOs.StaffAccountSummaryDto>
+@using SecureBank.Core.Enums
+@{
+    Layout = "_EmployeeLayout";
+    ViewData["Title"] = "Account Monitoring";
+}
+
+<div class="sb-kpi-card p-3 mb-4">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Search</label>
+            <input type="text" name="search" value="@ViewBag.Search" class="form-control form-control-sm" placeholder="Account #, customer name, email..." />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Account Type</label>
+            <select name="accountType" class="form-select form-select-sm">
+                <option value="">All</option>
+                @foreach (AccountType t in Enum.GetValues(typeof(AccountType)))
+                {
+                    <option value="@((int)t)" selected="@(ViewBag.AccountType is AccountType at && at == t)">@t</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Status</label>
+            <select name="status" class="form-select form-select-sm">
+                <option value="">All</option>
+                @foreach (AccountStatus s in Enum.GetValues(typeof(AccountStatus)))
+                {
+                    <option value="@((int)s)" selected="@(ViewBag.Status is AccountStatus st && st == s)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-sb-red btn-sm">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="sb-kpi-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="bg-sb-navy text-white">
+                <tr>
+                    <th class="ps-3">Account</th>
+                    <th>Type</th>
+                    <th>Customer</th>
+                    <th>Status</th>
+                    <th>Opened</th>
+                    <th class="text-end pe-3">Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var acc in Model.Items)
+                {
+                    <tr>
+                        <td class="ps-3 font-monospace">@acc.MaskedAccountNumber</td>
+                        <td>@acc.AccountType</td>
+                        <td>@acc.OwnerName <small class="text-muted">(@acc.OwnerEmail)</small></td>
+                        <td><span class="badge @(acc.Status == AccountStatus.Active ? "bg-success" : "bg-secondary")">@acc.Status</span></td>
+                        <td>@acc.OpenedAt.ToString("yyyy-MM-dd")</td>
+                        <td class="text-end pe-3 fw-semibold">@acc.Currency @acc.Balance.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

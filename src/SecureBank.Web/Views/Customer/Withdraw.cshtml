@@ -1,0 +1,55 @@
+@model SecureBank.Web.Models.Customer.CustomerCashOperationViewModel
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Withdraw Funds";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="sb-kpi-card p-4 p-md-5">
+            <h4 class="fw-bold text-sb-navy mb-1">Account Withdrawal</h4>
+            <p class="small text-muted mb-4">Subject to account minimum balance and daily withdrawal limit (BDT 200,000.00).</p>
+
+            @if (!Model.Accounts.Any())
+            {
+                <div class="alert alert-warning small mb-0">You have no active accounts available for withdrawals.</div>
+            }
+            else
+            {
+                <form asp-action="Withdraw" method="post" onsubmit="return confirm('Confirm this withdrawal?');">
+                    <input type="hidden" asp-for="IdempotencyKey" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="AccountId" class="form-label small fw-semibold"></label>
+                        <select asp-for="AccountId" class="form-select">
+                            @foreach (var acc in Model.Accounts)
+                            {
+                                <option value="@acc.AccountId">@acc.AccountType (****@acc.AccountNumber[^Math.Min(4, acc.AccountNumber.Length)..]) — @acc.Currency @acc.Balance.ToString("N2")</option>
+                            }
+                        </select>
+                        <span asp-validation-for="AccountId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Amount" class="form-label small fw-semibold"></label>
+                        <input asp-for="Amount" type="number" step="0.01" min="0.01" class="form-control" />
+                        <span asp-validation-for="Amount" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label small fw-semibold"></label>
+                        <input asp-for="Description" class="form-control" placeholder="e.g. Cash withdrawal" />
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-sb-red px-4 py-2">Confirm Withdrawal</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

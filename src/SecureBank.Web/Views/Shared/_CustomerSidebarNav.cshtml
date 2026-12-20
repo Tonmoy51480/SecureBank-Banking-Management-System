@@ -1,0 +1,58 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "Dashboard";
+    string NavClass(params string[] actions) =>
+        actions.Contains(action, StringComparer.OrdinalIgnoreCase) ? "sb-nav-link active" : "sb-nav-link";
+}
+
+<ul class="nav flex-column gap-1">
+    <li class="nav-item">
+        <a class="@NavClass("Dashboard")" asp-controller="Customer" asp-action="Dashboard">
+            <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Accounts")" asp-controller="Customer" asp-action="Accounts">
+            <i class="bi bi-wallet2"></i><span>My Accounts</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Transfer")" asp-controller="Customer" asp-action="Transfer">
+            <i class="bi bi-arrow-left-right"></i><span>Fund Transfer</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Deposit")" asp-controller="Customer" asp-action="Deposit">
+            <i class="bi bi-arrow-down-circle"></i><span>Deposits</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Withdraw")" asp-controller="Customer" asp-action="Withdraw">
+            <i class="bi bi-arrow-up-circle"></i><span>Withdrawals</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Transactions")" asp-controller="Customer" asp-action="Transactions">
+            <i class="bi bi-clock-history"></i><span>Transactions</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Statements")" asp-controller="Customer" asp-action="Statements">
+            <i class="bi bi-file-earmark-text"></i><span>Statements</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Notifications")" asp-controller="Customer" asp-action="Notifications">
+            <i class="bi bi-bell"></i><span>Notifications</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Loans", "ApplyLoan", "LoanDetails")" asp-controller="Customer" asp-action="Loans">
+            <i class="bi bi-cash-coin"></i><span>Loans</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="@NavClass("Profile")" asp-controller="Customer" asp-action="Profile">
+            <i class="bi bi-person-badge"></i><span>My Profile</span>
+        </a>
+    </li>
+</ul>

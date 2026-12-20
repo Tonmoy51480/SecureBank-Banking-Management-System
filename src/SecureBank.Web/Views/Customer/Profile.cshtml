@@ -1,0 +1,55 @@
+@model SecureBank.Web.Models.Customer.CustomerProfileViewModel
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="sb-kpi-card p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 pb-4 mb-4 border-bottom">
+                <span class="sb-avatar-circle" style="width: 56px; height: 56px; font-size: 1.35rem;">
+                    @Model.FullName.Substring(0, 1).ToUpperInvariant()
+                </span>
+                <div>
+                    <h4 class="fw-bold text-sb-navy mb-1">@Model.FullName</h4>
+                    <span class="badge @(Model.KycVerified ? "bg-success" : "bg-warning text-dark")">
+                        @(Model.KycVerified ? "KYC Verified" : "KYC Pending Review")
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-3 small">
+                <div class="col-sm-6">
+                    <div class="text-muted">Email Address</div>
+                    <div class="fw-semibold text-sb-navy">@Model.Email</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted">Phone Number</div>
+                    <div class="fw-semibold text-sb-navy">@(Model.PhoneNumber ?? "Not provided")</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted">National ID (NID)</div>
+                    <div class="fw-semibold text-sb-navy">@(string.IsNullOrWhiteSpace(Model.NationalId) ? "Not provided" : "****" + Model.NationalId[^Math.Min(4, Model.NationalId.Length)..])</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted">Linked Bank Accounts</div>
+                    <div class="fw-semibold text-sb-navy">@Model.TotalAccounts</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted">City / Address</div>
+                    <div class="fw-semibold text-sb-navy">@(Model.City ?? Model.Address ?? "Not provided")</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="text-muted">Member Since</div>
+                    <div class="fw-semibold text-sb-navy">@Model.CreatedAt.ToString("yyyy-MM-dd")</div>
+                </div>
+            </div>
+
+            <div class="alert alert-light border small text-muted mt-4 mb-0">
+                <i class="bi bi-shield-lock me-1 text-sb-red"></i>
+                To update your verified identity details (NID, email, or KYC status), please visit a SecureBank branch or contact support.
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,69 @@
+@model SecureBank.Web.Models.Customer.CustomerLoansViewModel
+@using SecureBank.Core.Enums
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "My Loans";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold text-sb-navy mb-0">Loan Applications &amp; Active Loans</h4>
+        <p class="small text-muted mb-0">Track approvals, disbursement status, and monthly EMI schedules.</p>
+    </div>
+    <a asp-action="ApplyLoan" class="btn btn-sb-red btn-sm px-3">
+        <i class="bi bi-plus-circle me-1"></i>Apply for Loan
+    </a>
+</div>
+
+<div class="sb-kpi-card p-0 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small mb-0">
+            <thead class="bg-sb-navy text-white">
+                <tr>
+                    <th class="ps-3">Application #</th>
+                    <th>Type</th>
+                    <th class="text-end">Requested / Approved</th>
+                    <th class="text-end">Rate (APR)</th>
+                    <th class="text-end">Monthly EMI</th>
+                    <th class="text-end">Outstanding</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th class="pe-3 text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Applications.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            No loan applications yet. <a asp-action="ApplyLoan" class="text-sb-red fw-semibold">Apply now</a>.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var loan in Model.Applications)
+                    {
+                        <tr>
+                            <td class="ps-3 font-monospace fw-semibold">@loan.ApplicationNumber</td>
+                            <td>@loan.LoanType</td>
+                            <td class="text-end">BDT @((loan.ApprovedAmount ?? loan.RequestedAmount).ToString("N2"))</td>
+                            <td class="text-end">@loan.InterestRate.ToString("N2")%</td>
+                            <td class="text-end">BDT @loan.MonthlyInstallment.ToString("N2")</td>
+                            <td class="text-end fw-semibold">BDT @loan.OutstandingPrincipal.ToString("N2")</td>
+                            <td>
+                                <span class="badge @(loan.Status == LoanStatus.Active || loan.Status == LoanStatus.Paid ? "bg-success" : loan.Status == LoanStatus.Rejected ? "bg-danger" : "bg-secondary")">
+                                    @loan.Status
+                                </span>
+                            </td>
+                            <td class="text-nowrap">@loan.SubmittedAt.ToString("yyyy-MM-dd")</td>
+                            <td class="pe-3 text-end">
+                                <a asp-action="LoanDetails" asp-route-id="@loan.Id" class="btn btn-outline-sb-navy btn-sm">Details</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
